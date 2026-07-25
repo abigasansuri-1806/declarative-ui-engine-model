@@ -89,7 +89,9 @@
     "emergency_contact_name.required": "Please enter a valid emergency contact name",
     "primary_condition.required": "Please mention the reason for visit",
     "address.required": "Please enter a valid address",
-    "patient_name.required": "Please enter the patient's name"
+    "patient_name.required": "Please enter the patient's name",
+    "date_of_birth.required": "Please enter the patient's date of birth",
+    "phone_number.required" : "Please enter the phone number"
   },
   "ui": {
     "steps": {

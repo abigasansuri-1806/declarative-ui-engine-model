@@ -111,7 +111,11 @@
     "eligibility.incomeInsufficient":        "Based on your income, you do not meet the minimum eligibility criteria",
     "tenure_capped_personal":                "Tenure has been adjusted to the maximum of 60 months for personal loans",
     "nominee_name.minLength": "Nominee name must be at least 2 characters",
-    "nominee_name.requiredForHomeLoan": "Nominee name is required for home loan applications" 
+    "nominee_name.requiredForHomeLoan": "Nominee name is required for home loan applications",
+    "applicant_name.required" : "Please enter the applicant's name",
+    "date_of_birth.required" : "Please enter the applicant's DOB",
+    "pan_number.required" : "Enter applicant's PAN number",
+    "aadhaar_number.required" : "Enter applicant's aadhar number"
   },
   "ui": {
     "steps": {
