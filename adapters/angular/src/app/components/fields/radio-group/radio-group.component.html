@@ -1,0 +1,24 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+  <fieldset class="radio-group" [class]="'radio-group--' + orientation + ' radio-group--' + displayStyle">
+    <legend class="field-label">{{ i18n.label }}</legend>
+    <label
+      *ngFor="let opt of options"
+      class="radio-option"
+      [class]="'radio-option--' + displayStyle"
+      [class.radio-option--selected]="value === opt.value"
+      (click)="select(opt.value)"
+    >
+      <input
+        type="radio"
+        [name]="fieldId"
+        [value]="opt.value"
+        [checked]="value === opt.value"
+        [disabled]="isReadonly"
+        class="radio-input"
+        (change)="select(opt.value)"
+      />
+      <span class="radio-label">{{ opt.label }}</span>
+    </label>
+  </fieldset>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>

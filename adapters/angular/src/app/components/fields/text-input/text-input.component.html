@@ -1,0 +1,43 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+
+  <label [for]="fieldId" class="field-label">
+    {{ i18n.label }}
+  </label>
+
+  <input
+    [id]="fieldId"
+    [name]="fieldId"
+    type="text"
+    [value]="displayValue"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+    [placeholder]="i18n.placeholder || ''"
+    [readonly]="isReadonly"
+    [disabled]="isDisabled"
+    [attr.inputmode]="props.inputMode || 'text'"
+    [attr.autocomplete]="props.autoComplete || 'off'"
+    [class.field-input--error]="!!error"
+    [class.field-input--readonly]="isReadonly"
+    class="field-input"
+    [attr.aria-invalid]="!!error"
+    [attr.aria-describedby]="error ? fieldId + '-error' : (i18n.helpText ? fieldId + '-help' : null)"
+  />
+
+  <span
+    *ngIf="i18n.helpText && !error"
+    [id]="fieldId + '-help'"
+    class="field-help"
+  >
+    {{ i18n.helpText }}
+  </span>
+
+  <span
+    *ngIf="error"
+    [id]="fieldId + '-error'"
+    class="field-error"
+    role="alert"
+  >
+    {{ error }}
+  </span>
+
+</div>

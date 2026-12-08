@@ -1,0 +1,26 @@
+<div class="section-wrapper" *ngIf="!isHidden">
+  <div class="section-header">
+    <h3 class="section-title">{{ section.title }}</h3>
+    <button *ngIf="section.collapsible" type="button" class="section-toggle" (click)="toggleCollapse()">
+      {{ collapsed ? 'Show' : 'Hide' }}
+    </button>
+  </div>
+
+  <div
+    *ngIf="!collapsed"
+    class="section-body"
+    [style.gridTemplateColumns]="'repeat(' + (section.columns || 1) + ', 1fr)'"
+  >
+    <app-field-renderer
+      *ngFor="let field of visibleFields"
+      [field]="field"
+      [value]="formValues[field.fieldId]"
+      [fieldState]="fieldStates[field.fieldId] || 'visible'"
+      [errors]="errors"
+      [maxOverride]="maxOverrides[field.fieldId] || null"
+      [i18nErrors]="i18nErrors"
+      (valueChange)="onValueChange($event)"
+      (blurred)="onBlurred($event)"
+    />
+  </div>
+</div>

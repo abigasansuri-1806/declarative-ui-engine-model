@@ -1,0 +1,17 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+  <label [for]="fieldId" class="field-label">{{ i18n.label }}</label>
+  <textarea
+    [id]="fieldId"
+    [value]="value || ''"
+    (input)="onChange($event)"
+    (blur)="onBlur()"
+    [placeholder]="i18n.placeholder || ''"
+    [rows]="rows"
+    [readonly]="isReadonly"
+    [style.resize]="props.resizable === false ? 'none' : 'vertical'"
+    [class.field-input--error]="!!error"
+    class="field-input field-input--textarea"
+  ></textarea>
+  <span *ngIf="i18n.helpText && !error" class="field-help">{{ i18n.helpText }}</span>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>

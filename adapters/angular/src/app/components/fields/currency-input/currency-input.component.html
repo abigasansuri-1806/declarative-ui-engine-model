@@ -1,0 +1,38 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+  <label [for]="fieldId" class="field-label">{{ i18n.label }}</label>
+
+  <div class="currency-input-wrapper" [class.field-input--error]="!!error">
+    <span class="currency-symbol">{{ symbol }}</span>
+    <input
+      [id]="fieldId"
+      type="text"
+      inputmode="numeric"
+      [value]="displayValue"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      [placeholder]="i18n.placeholder || ''"
+      [readonly]="isReadonly"
+      [disabled]="isDisabled"
+      class="field-input"
+    />
+  </div>
+
+  <div *ngIf="props.showSlider && !isReadonly" class="slider-wrapper">
+    <input
+      type="range"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [value]="value || min"
+      (input)="onSliderChange($event)"
+      class="field-slider"
+    />
+    <div class="slider-labels">
+      <span>{{ symbol }}{{ formatWithCommas(min) }}</span>
+      <span>{{ symbol }}{{ formatWithCommas(max) }}</span>
+    </div>
+  </div>
+
+  <span *ngIf="i18n.helpText && !error" class="field-help">{{ i18n.helpText }}</span>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>

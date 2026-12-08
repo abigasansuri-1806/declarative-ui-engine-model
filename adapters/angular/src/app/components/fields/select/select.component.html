@@ -1,0 +1,17 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+  <label [for]="fieldId" class="field-label">{{ i18n.label }}</label>
+  <select
+    [id]="fieldId"
+    [value]="value || ''"
+    (change)="onChange($event)"
+    (blur)="onBlur()"
+    [disabled]="isReadonly"
+    [class.field-input--error]="!!error"
+    class="field-input field-input--select"
+  >
+    <option value="">{{ i18n.placeholder || 'Select an option' }}</option>
+    <option *ngFor="let opt of options" [value]="opt.value">{{ opt.label }}</option>
+  </select>
+  <span *ngIf="i18n.helpText && !error" class="field-help">{{ i18n.helpText }}</span>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>

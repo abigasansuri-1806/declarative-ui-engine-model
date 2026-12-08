@@ -1,0 +1,31 @@
+<div class="step-wrapper">
+  <h2 class="step-title">{{ step.title }}</h2>
+
+  <div class="step-sections">
+    <app-section-renderer
+      *ngFor="let section of step.sections"
+      [section]="section"
+      [sectionState]="sectionStates[section.sectionId] || 'visible'"
+      [formValues]="formValues"
+      [fieldStates]="fieldStates"
+      [errors]="errors"
+      [maxOverrides]="maxOverrides"
+      [i18nErrors]="i18nErrors"
+      (valueChange)="onValueChange($event)"
+      (blurred)="onBlurred($event)"
+    />
+  </div>
+
+  <div class="step-navigation">
+    <button *ngIf="!isFirst" type="button" class="btn btn--secondary" (click)="onBack()">
+      {{ i18nActions['back'] || 'Previous' }}
+    </button>
+    <div class="step-navigation__spacer"></div>
+    <button *ngIf="!isLast" type="button" class="btn btn--primary" (click)="onNext()">
+      {{ i18nActions['next'] || 'Continue' }}
+    </button>
+    <button *ngIf="isLast" type="button" class="btn btn--submit" (click)="onSubmit()">
+      {{ i18nActions['submit'] || 'Submit Application' }}
+    </button>
+  </div>
+</div>

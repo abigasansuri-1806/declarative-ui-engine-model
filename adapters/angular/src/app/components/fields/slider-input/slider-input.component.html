@@ -1,0 +1,20 @@
+<div class="field-wrapper" *ngIf="!isHidden">
+  <label [for]="fieldId" class="field-label">{{ i18n.label }}</label>
+  <div class="slider-current-value">{{ formatLabel(current) }}</div>
+  <input
+    [id]="fieldId"
+    type="range"
+    [min]="min" [max]="max" [step]="step"
+    [value]="current"
+    (input)="onChange($event)"
+    (mouseup)="onBlur()"
+    (touchend)="onBlur()"
+    [disabled]="isReadonly"
+    class="field-slider"
+  />
+  <div *ngIf="props.showLabels" class="slider-labels">
+    <span>{{ formatLabel(min) }}</span>
+    <span>{{ formatLabel(max) }}</span>
+  </div>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>

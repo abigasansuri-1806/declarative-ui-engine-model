@@ -1,0 +1,11 @@
+<ng-container [ngSwitch]="field?.component">
+  <app-text-input     *ngSwitchCase="'TextInput'"     [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-text-area      *ngSwitchCase="'TextArea'"      [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-date-picker    *ngSwitchCase="'DatePicker'"    [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-currency-input *ngSwitchCase="'CurrencyInput'" [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" [dataProps]="field.dataProps" [maxOverride]="maxOverride" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-slider-input   *ngSwitchCase="'SliderInput'"   [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" [dataProps]="field.dataProps" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-select         *ngSwitchCase="'Select'"        [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" [dataProps]="field.dataProps" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-radio-group    *ngSwitchCase="'RadioGroup'"    [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" [dataProps]="field.dataProps" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <app-checkbox       *ngSwitchCase="'Checkbox'"      [fieldId]="field.fieldId" [value]="value" [props]="field.props" [i18n]="field.i18n" [error]="errorMessage" [state]="fieldState" (valueChange)="onValueChange($event)" (blurred)="onBlurred($event)" />
+  <div *ngSwitchDefault class="field-unknown">⚠ Unknown component: <code>{{ field?.component }}</code></div>
+</ng-container>

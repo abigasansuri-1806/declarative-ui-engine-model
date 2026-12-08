@@ -1,0 +1,27 @@
+<div
+  *ngIf="!isHidden"
+  class="field-wrapper field-wrapper--checkbox"
+  [class.field-wrapper--prominent]="isProminent"
+>
+  <label [for]="fieldId" class="checkbox-label" [class.checkbox-label--error]="!!error">
+    <input
+      [id]="fieldId"
+      type="checkbox"
+      [checked]="value === true"
+      (change)="onChange($event)"
+      [disabled]="isReadonly"
+      class="checkbox-input"
+    />
+    <span class="checkbox-text">
+      {{ i18n.label }}
+      <a
+        *ngIf="props.linkedDocumentUrl"
+        [href]="props.linkedDocumentUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="checkbox-link"
+      >View document</a>
+    </span>
+  </label>
+  <span *ngIf="error" class="field-error" role="alert">{{ error }}</span>
+</div>
